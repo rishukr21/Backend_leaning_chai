@@ -17,7 +17,21 @@ import { ApiResponse } from "../utils/ApiResponse.js"
     taaki async errors automatically error-handling middleware
     ke paas forward ho jaayein aur baar-baar try-catch na likhna pade.
 */
+const generateAccessAndRefreshTokens = async(userId) => {
+    try{
+        const user = await User.findById(userId)
+        const accessToken = user.generateAccessToken()
+        const refreshToken = user.generateRefreshToken()
 
+        user.refreshToken = refreshToken
+        await user.save({validateBeforeSave: false})
+
+        return {accessToken, refreshToken}
+
+    } catch (error){
+        throw new ApiError(500, "something went wrong while generating refresh and access tokens")
+    }
+}
 const registerUser = asyncHandler(async (req, res) => {
     console.log("Registration controller started");
 
@@ -140,6 +154,13 @@ const loginUser = asyncHandler(async (req, res) => {
     if(!user){
         throw new ApiError(404, "user doesnot exist")
     }
+
+    const isPasswordValid = await user.isPasswordCorrect(password)
+    if(!isPasswordValid){
+        throw new ApiError(404, "Invalid user credentials entered")
+    }
+
+    
 } )
 
 // Controller ko export kar rahe hain taaki routes mein use kar sakein.

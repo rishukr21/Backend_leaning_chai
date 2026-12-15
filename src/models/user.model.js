@@ -143,9 +143,7 @@ userSchema.methods.isPasswordCorrect = async function (password) {
 // ================= ACCESS TOKEN =================
 
 // Access token ka use protected routes ko access karne ke liye hota hai.
-
 // Example: Like video, upload video, update profile, etc.
-
 // Access token generally short-lived hota hai.
 
 userSchema.methods.generateAccessToken = function () {
