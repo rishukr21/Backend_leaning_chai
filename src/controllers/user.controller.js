@@ -118,5 +118,29 @@ const registerUser = asyncHandler(async (req, res) => {
     
 })
 
+const loginUser = asyncHandler(async (req, res) => {
+    // req.body se data la do
+    // username/email se verify kro
+    // find the user
+    // password check
+    // access and refresh token
+    // send cookie
+
+    // step -> 1 
+    const {email, username, password} = req.body
+
+    if (!email || !username) {
+        throw new ApiError(400, "username or email is required")
+    }
+
+    const user = await User.findOne({
+        $or: [{email}, {username}]
+    })
+
+    if(!user){
+        throw new ApiError(404, "user doesnot exist")
+    }
+} )
+
 // Controller ko export kar rahe hain taaki routes mein use kar sakein.
 export { registerUser }
