@@ -160,8 +160,47 @@ const loginUser = asyncHandler(async (req, res) => {
         throw new ApiError(404, "Invalid user credentials entered")
     }
 
-    
+    const {accessToken, refreshToken} = await generateAccessAndRefreshTokens(user._id)
+
+    const loggedInUser = await User.findById(user._id).select("-password, refreshToken")
+
+    // send cookies 
+
+    /*
+    Cookie security options:
+    Inka use access token aur refresh token ko
+    browser ki cookies mein securely store karne ke liye hota hai.
+    */
+
+    const options = {
+        // Frontend JavaScript cookie ko access nahi kar sakti.
+        // XSS attacks se token theft ka risk kam hota hai.
+        httpOnly: true,
+
+        // Cookie sirf secure HTTPS connection par send hogi.
+        // Network par token intercept hone ka risk kam hota hai.
+        secure: true
+    }
+
+    return res
+    .status(200)
+    .cookie("accessToken", accessToken, options)
+    .cookie("refreshToken", refreshToken, options)
+    .json(
+        new ApiResponse(
+            200,
+            {
+                user: loggedInUser, accessToken, refreshToken
+            },
+            "User logged in successfully"
+        )
+    )
+
 } )
 
+const logoutUser = asyncHandler(async (req, res) => {
+    
+})
+
 // Controller ko export kar rahe hain taaki routes mein use kar sakein.
-export { registerUser }
+export { registerUser, loginUser }
