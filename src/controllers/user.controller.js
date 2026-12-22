@@ -274,5 +274,9 @@ const refreshAccessToken = asyncHandler(async(req, res) => {
 
 })
 
+const changeCurrentPassword = asyncHandler(async(req, res) => {
+    const {oldPassword, newPassword} = req.body
+})
+
 // Controller ko export kar rahe hain taaki routes mein use kar sakein.
 export { registerUser, loginUser, logoutUser, refreshAccessToken }
