@@ -24,5 +24,10 @@ router.route("/login").post(loginUser)
 // secured routes 
 router.route("/logout").post(verifyJWT, logoutUser)
 router.route("/refresh-token").post(refreshAccessToken)
+router.route("/changeCurrentPassword").post(changeCurrentPassword)
+router.route("/getCurrentUser").post(getCurrentUser)
+router.route("/updateAccountDetails").post(updateAccountDetails)
+router.route("/updateUserAvatar").post(updateUserAvatar)
+router.route("/updateUserCoverImage").post(updateUserCoverImage)
 
 export default router
